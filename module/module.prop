@@ -3,4 +3,4 @@ name=Infinix INBOOK X3 Slim - internal speaker pin fix
 version=v1.0
 versionCode=1
 author=OpenCode
-description=Retasks HDA pin 0x1b as the internal speaker on Realtek ALC269VB (SSID 2782:0250). The BIOS declares 0x1b as no-connect and 0x14 as the speaker, so Android drives a pin nothing is wired to. This kernel has CONFIG_SND_HDA_HWDEP/RECONFIG off, so gbOS's HDA_PINS cannot work; the module writes codec verbs through the controller's Immediate Command registers instead.
+description=Internal speaker fix for the Infinix INBOOK X3 Slim (XL422) on Aluminium OS / Googlebook OS (gbOS86). Retasks HDA pin 0x1b as the internal speaker on Realtek ALC269VB (SSID 2782:0250). The BIOS declares 0x1b as no-connect and 0x14 as the speaker, so Android drives a pin nothing is wired to. This kernel has CONFIG_SND_HDA_HWDEP/RECONFIG off, so gbOS's HDA_PINS cannot work; the module writes codec verbs through the controller's Immediate Command registers instead.

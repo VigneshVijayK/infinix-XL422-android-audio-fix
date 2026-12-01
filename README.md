@@ -1,4 +1,9 @@
-# Infinix INBOOK X3 Slim (XL422) — internal speaker fix for gbOS86 / Android
+# Infinix INBOOK X3 Slim (XL422) — internal speaker fix for Aluminium OS (Googlebook OS / gbOS86)
+
+This is the fix for the **Aluminium OS** build of Android for Googlebook
+laptops — also known as **Googlebook OS / gbOS86** — on the Infinix INBOOK X3
+Slim (XL422). It does not apply to a Linux install on the same laptop; that
+side is covered by [infinix-XL422-linux-audio-fix](https://github.com/VigneshVijayK/infinix-XL422-linux-audio-fix).
 
 The internal speakers stay silent on this laptop because the BIOS declares the
 wrong HDA pin as the speaker:
@@ -20,13 +25,13 @@ Linux fixes this with the upstream ALC269 quirk
 pins. See [infinix-XL422-linux-audio-fix](https://github.com/VigneshVijayK/infinix-XL422-linux-audio-fix)
 for the Linux side.
 
-This repository is the same fix for **gbOS86 / Android** on the host, where the
-usual methods are not available.
+This repository is the same fix for **Aluminium OS (Googlebook OS / gbOS86)**
+on the host, where the usual methods are not available.
 
-## Why the usual fixes don't work on gbOS86
+## Why the usual fixes don't work on Aluminium OS (gbOS86)
 
-This machine runs gbOS86 kernel `#64` (`6.18.21-gbos-whl`, 2026-11-23), which is
-built without the HD-audio reconfiguration interfaces:
+This machine runs the Aluminium OS kernel `#64` (`6.18.21-gbos-whl`, 2026-11-23),
+which is built without the HD-audio reconfiguration interfaces:
 
 ```
 # CONFIG_SND_HDA_HWDEP is not set
@@ -43,7 +48,7 @@ and `snd_hda_intel` is built in. Consequences:
 | `hda-verb` | needs `/dev/snd/hwC0D0` (same `HWDEP`) |
 | KernelSU file-overlay module | cannot add a compile-time driver option or a missing device node |
 
-gbOS86 added the quirk in commit *"HDA_PINS in gbos.cfg: HD-audio pin
+The Aluminium OS project (gbOS86) added the quirk in commit *"HDA_PINS in gbos.cfg: HD-audio pin
 overrides; Infinix INBOOK X3 Slim quirk"* (2026-11-25), but that is newer than
 this kernel. Updating the kernel is the clean permanent fix; this module makes
 the current kernel work.
@@ -96,7 +101,7 @@ internal speakers.
 ## Install (KernelSU)
 
 Requires KernelSU (or a compatible root) on the host. The module runs as root
-and needs no app, overlay or SELinux change (the gbOS86 kernel is permissive).
+and needs no app, overlay or SELinux change (the Aluminium OS kernel is permissive).
 
 1. Download `infinix-hda-speaker-v1.0.zip` from
    [Releases](../../releases) and install it with the KernelSU app
