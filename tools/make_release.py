@@ -12,7 +12,7 @@ out_dir = os.path.join(root, "dist")
 os.makedirs(out_dir, exist_ok=True)
 out = os.path.join(out_dir, f"infinix-hda-speaker-v{version}.zip")
 
-files = ["module.prop", "service.sh", "hdapoke"]
+files = ["module.prop", "post-fs-data.sh", "service.sh", "hdapoke"]
 for f in files:
     if not os.path.isfile(os.path.join(mod, f)):
         sys.exit(f"missing module/{f} - run make first")
