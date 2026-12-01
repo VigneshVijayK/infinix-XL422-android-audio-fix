@@ -31,3 +31,6 @@ $D/hdapoke state
 
 echo
 echo "Reboot once so KernelSU starts service.sh at boot."
+echo
+echo "Creating 4GB swap file if it doesn't exist..."
+adb shell "su -c 'if [ ! -f /data/swapfile ]; then fallocate -l 4G /data/swapfile; chmod 600 /data/swapfile; mkswap /data/swapfile; fi; swapon /data/swapfile 2>/dev/null || true'"

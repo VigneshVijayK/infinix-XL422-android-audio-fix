@@ -125,6 +125,21 @@ runs `hdapoke watch`, which:
 * does nothing at all if the driver already retasked `0x1b` (a newer kernel or
   gbOS `HDA_PINS`), so future kernels keep control of their own mute switch.
 
+### Swap file (optional)
+
+The `post-fs-data.sh` in the module sets up a 4 GB swap file on `/data/swapfile`
+to reduce lowmemorykiller kills (this laptop has no swap by default). The swap
+file is created automatically by `install.sh`, or manually with:
+
+```sh
+fallocate -l 4G /data/swapfile
+chmod 600 /data/swapfile
+mkswap /data/swapfile
+swapon /data/swapfile
+```
+
+The swap is activated at boot by `post-fs-data.sh`.
+
 ### Uninstall
 
 Remove the module in the KernelSU app and reboot. Sound returns to the broken
